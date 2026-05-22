@@ -10,7 +10,12 @@ import EnrollmentPage from './components/enrollment/EnrollmentPage';
 import AttendancePage from './components/attendance/AttendancePage';
 import StudentGradesPage from './components/grades/student/StudentGradesPage';
 import GradingManagementPage from './components/grading/GradingManagementPage';
-import StudentEvaluationPage from './components/evaluation/student/StudentEvaluationPage';
+import StudentEvaluationLandingPage from './components/evaluation/student/StudentEvaluationLandingPage';
+import StudentEvaluationLoginPage from './components/evaluation/student/StudentEvaluationLoginPage';
+import StudentTesterEvaluationFormPage from './components/evaluation/student/StudentTesterEvaluationFormPage';
+import StudentTesterInstructionalPage from './components/evaluation/student/StudentTesterInstructionalPage';
+import StudentTesterPerformancePage from './components/evaluation/student/StudentTesterPerformancePage';
+import StudentTesterFinalPage from './components/evaluation/student/StudentTesterFinalPage';
 import FacultyEvaluationPage from './components/evaluation/faculty/FacultyEvaluationPage';
 import FacultyAttendancePage from './components/attendance/faculty/FacultyAttendancePage';
 import AttendanceReportsPage from './components/attendance/program-chair/AttendanceReportsPage';
@@ -51,6 +56,30 @@ export const router = createBrowserRouter([
     ]
   },
   {
+    path: '/student/evaluation',
+    Component: StudentEvaluationLandingPage,
+  },
+  {
+    path: '/student/evaluation/login',
+    Component: StudentEvaluationLoginPage,
+  },
+  {
+    path: '/student/evaluation/tester-form',
+    Component: StudentTesterEvaluationFormPage,
+  },
+  {
+    path: '/student/evaluation/tester-form/instructional',
+    Component: StudentTesterInstructionalPage,
+  },
+  {
+    path: '/student/evaluation/tester-form/performance',
+    Component: StudentTesterPerformancePage,
+  },
+  {
+    path: '/student/evaluation/tester-form/final',
+    Component: StudentTesterFinalPage,
+  },
+  {
     path: '/',
     Component: AppLayout,
     children: [
@@ -61,7 +90,6 @@ export const router = createBrowserRouter([
       { path: 'student/enrollment', Component: EnrollmentPage },
       { path: 'student/attendance', Component: AttendancePage },
       { path: 'student/grades', Component: StudentGradesPage },
-      { path: 'student/evaluation', Component: StudentEvaluationPage },
       { path: 'student/balance', Component: () => <PlaceholderPage title="Balance" description="View your outstanding fees and payment history." /> },
       { path: 'student/schedule', Component: StudentSchedulePage },
 
